@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  Elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.10
+    container_name: Elasticsearch
+    hostname: Elasticsearch
+
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+
+    ports:
+      - "9200:9200"
+
+    networks:
+      - elastic
+
+  Kibana:
+    image: docker.elastic.co/kibana/kibana:8.19.10
+    container_name: Kibana
+    hostname: Kibana
+
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    volumes:
+      - ./kibana.yml:/usr/share/kibana/config/kibana.yml
+    ports:
+      - "5601:5601"
+
+    depends_on:
+      - Elasticsearch
+
+    networks:
+      - elastic
+
+networks:
+  elastic:
+    driver: bridge
