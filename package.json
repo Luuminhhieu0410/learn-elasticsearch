@@ -2,6 +2,7 @@
   "name": "elaticsearch",
   "version": "1.0.0",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon index.js"
@@ -12,7 +13,9 @@
   "description": "",
   "dependencies": {
     "@elastic/elasticsearch": "^8.19.1",
+    "express": "^5.2.1",
     "fastify": "^5.8.5",
+    "multer": "^2.1.1",
     "nodemon": "^3.1.14",
     "pdf-parse": "^2.4.5"
   }
